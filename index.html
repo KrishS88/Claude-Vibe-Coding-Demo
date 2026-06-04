@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Visit Bahamas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ocean: #0077A8;
+      --ocean-light: #E0F4FB;
+      --sand: #F5E6C8;
+      --sand-dark: #C9A96A;
+      --palm: #1A6641;
+      --coral: #E85D3A;
+      --white: #FAFCFD;
+      --ink: #0E1A1F;
+      --muted: #5A717A;
+      --nav-h: 64px;
+    }
+    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--ink); min-height: 100vh; overflow-x: hidden; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(250,252,253,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,119,168,0.12); height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; padding: 0 2.5rem; }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--ocean); letter-spacing: 0.02em; }
+    .logo span { color: var(--coral); }
+    .nav-tabs { display: flex; gap: 0; list-style: none; }
+    .nav-tabs button { background: none; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 400; color: var(--muted); cursor: pointer; padding: 0.5rem 1.25rem; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; letter-spacing: 0.04em; text-transform: uppercase; }
+    .nav-tabs button:hover { color: var(--ocean); }
+    .nav-tabs button.active { color: var(--ocean); font-weight: 500; border-bottom: 2px solid var(--ocean); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .hero { min-height: calc(100vh - var(--nav-h)); display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+    .hero-text { padding: 5rem 3rem 5rem 4rem; }
+    .hero-eyebrow { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--coral); margin-bottom: 1rem; }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 5vw, 4.2rem); line-height: 1.1; color: var(--ink); margin-bottom: 1.5rem; }
+    .hero-title em { color: var(--ocean); font-style: italic; }
+    .hero-body { font-size: 1rem; color: var(--muted); line-height: 1.75; max-width: 420px; margin-bottom: 2.5rem; }
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--ocean); color: #fff; border: none; padding: 0.85rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s, transform 0.15s; border-radius: 2px; }
+    .btn-primary:hover { background: #005f88; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--ocean); border: 1px solid var(--ocean); padding: 0.85rem 2rem; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 400; letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s; border-radius: 2px; }
+    .btn-outline:hover { background: var(--ocean-light); }
+    .hero-visual { height: calc(100vh - var(--nav-h)); background: linear-gradient(160deg, #0099CC 0%, #004F73 60%, #1A6641 100%); position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
+    .wave-svg { width: 100%; position: absolute; bottom: 0; }
+    .sun { position: absolute; top: 15%; right: 20%; width: 100px; height: 100px; background: radial-gradient(circle, #FFE066 40%, rgba(255,224,102,0) 70%); border-radius: 50%; opacity: 0.9; }
+    .stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(0,119,168,0.12); }
+    .stat-item { padding: 2rem; text-align: center; border-right: 1px solid rgba(0,119,168,0.12); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--ocean); display: block; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; }
+    .page-header { padding: 4rem 4rem 2rem; border-bottom: 1px solid rgba(0,119,168,0.1); }
+    .page-tag { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--coral); margin-bottom: 0.75rem; }
+    .page-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--ink); line-height: 1.15; }
+    .page-title em { color: var(--ocean); font-style: italic; }
+    .page-subtitle { font-size: 0.95rem; color: var(--muted); margin-top: 0.75rem; line-height: 1.6; max-width: 500px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; padding: 3rem 4rem; }
+    .attraction-card { border: 1px solid rgba(0,119,168,0.12); border-radius: 4px; overflow: hidden; transition: box-shadow 0.2s, transform 0.2s; }
+    .attraction-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,119,168,0.12); }
+    .card-img { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; }
+    .card-body { padding: 1.25rem; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.4rem; }
+    .card-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .card-tag { display: inline-block; margin-top: 0.75rem; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ocean); font-weight: 500; }
+    .culture-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 400px; }
+    .culture-intro { padding: 3.5rem 4rem; border-right: 1px solid rgba(0,119,168,0.1); }
+    .culture-list { padding: 3.5rem 3rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .culture-item { display: flex; gap: 1rem; align-items: flex-start; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(0,119,168,0.08); }
+    .culture-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .culture-icon { font-size: 1.5rem; width: 48px; height: 48px; background: var(--ocean-light); border-radius: 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .culture-item-title { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--ink); margin-bottom: 0.25rem; }
+    .culture-item-body { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+    .culture-quote { margin-top: 2rem; padding: 1.5rem; border-left: 3px solid var(--ocean); background: var(--ocean-light); border-radius: 0 4px 4px 0; }
+    .culture-quote p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: var(--ocean); line-height: 1.65; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 3rem 4rem; }
+    .gallery-cell { position: relative; overflow: hidden; cursor: pointer; border-radius: 4px; }
+    .gallery-cell img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .gallery-cell:hover img { transform: scale(1.05); }
+    .gallery-cell:hover .gallery-overlay { opacity: 1; }
+    .gallery-cell.tall { grid-row: span 2; }
+    .gallery-cell.wide { grid-column: span 2; }
+    .gallery-cell-placeholder { height: 220px; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .gallery-overlay { position: absolute; inset: 0; background: rgba(0,55,80,0.55); opacity: 0; transition: opacity 0.25s; display: flex; align-items: flex-end; padding: 1.25rem; border-radius: 4px; }
+    .gallery-caption { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em; color: #fff; text-transform: uppercase; }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-text { padding: 3rem 1.5rem; }
+      .cards-grid { padding: 2rem 1.5rem; grid-template-columns: 1fr; }
+      .page-header { padding: 2.5rem 1.5rem 1.5rem; }
+      .culture-layout { grid-template-columns: 1fr; }
+      .culture-intro { border-right: none; border-bottom: 1px solid rgba(0,119,168,0.1); padding: 2rem 1.5rem; }
+      .culture-list { padding: 2rem 1.5rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; padding: 2rem 1.5rem; }
+      .gallery-cell.wide { grid-column: span 2; }
+      .gallery-cell.tall { grid-row: span 1; }
+      nav { padding: 0 1rem; }
+      .nav-tabs button { padding: 0.5rem 0.75rem; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Visit<span>Bahamas</span></div>
+    <ul class="nav-tabs" role="tablist">
+      <li><button class="active" onclick="showTab('home', this)" role="tab">Home</button></li>
+      <li><button onclick="showTab('attractions', this)" role="tab">Attractions</button></li>
+      <li><button onclick="showTab('culture', this)" role="tab">Culture</button></li>
+      <li><button onclick="showTab('gallery', this)" role="tab">Gallery</button></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <div id="tab-home" class="tab-content active" role="tabpanel">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="hero-eyebrow">Welcome to the Islands</p>
+        <h1 class="hero-title">Where the sea meets <em>endless sky</em></h1>
+        <p class="hero-body">The Bahamas — 700 islands of pristine beaches, turquoise waters, and warm island hospitality. Your perfect escape awaits.</p>
+        <div class="btn-group">
+          <button class="btn-primary" onclick="showTab('attractions', document.querySelectorAll('.nav-tabs button')[1])">Explore Islands</button>
+          <button class="btn-outline" onclick="showTab('gallery', document.querySelectorAll('.nav-tabs button')[3])">View Gallery</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="sun"></div>
+        <svg class="wave-svg" viewBox="0 0 800 200" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0,120 C150,60 250,180 400,120 C550,60 650,180 800,120 L800,200 L0,200 Z" fill="rgba(250,252,253,0.15)"/>
+          <path d="M0,150 C100,100 300,200 500,150 C700,100 750,170 800,150 L800,200 L0,200 Z" fill="rgba(250,252,253,0.25)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-item"><span class="stat-num">700+</span><span class="stat-label">Islands &amp; Cays</span></div>
+      <div class="stat-item"><span class="stat-num">320</span><span class="stat-label">Days of Sunshine</span></div>
+      <div class="stat-item"><span class="stat-num">30°C</span><span class="stat-label">Avg. Water Temp</span></div>
+    </div>
+  </div>
+
+  <!-- ATTRACTIONS -->
+  <div id="tab-attractions" class="tab-content" role="tabpanel">
+    <div class="page-header">
+      <p class="page-tag">Discover</p>
+      <h2 class="page-title">Island <em>Attractions</em></h2>
+      <p class="page-subtitle">From vibrant coral reefs to colonial old towns — every island offers something extraordinary.</p>
+    </div>
+    <div class="cards-grid">
+      <div class="attraction-card"><div class="card-img" style="background:#E0F4FB;">🐠</div><div class="card-body"><h3 class="card-title">Andros Reef</h3><p class="card-desc">The world's third-largest barrier reef — a sanctuary of coral, sharks, and technicolor marine life.</p><span class="card-tag">↗ Diving &amp; Snorkeling</span></div></div>
+      <div class="attraction-card"><div class="card-img" style="background:#F5E6C8;">🐷</div><div class="card-body"><h3 class="card-title">Pig Beach, Exuma</h3><p class="card-desc">Swim alongside friendly swimming pigs on the pristine shores of Big Major Cay — a Bahamian icon.</p><span class="card-tag">↗ Wildlife &amp; Beach</span></div></div>
+      <div class="attraction-card"><div class="card-img" style="background:#EAF5EA;">🌿</div><div class="card-body"><h3 class="card-title">Lucayan National Park</h3><p class="card-desc">Explore one of the world's longest underwater cave systems winding beneath lush mangrove forests.</p><span class="card-tag">↗ Nature &amp; Caves</span></div></div>
+      <div class="attraction-card"><div class="card-img" style="background:#FFF0E8;">🦞</div><div class="card-body"><h3 class="card-title">Nassau Fish Fry</h3><p class="card-desc">Arawak Cay's legendary strip of seafood shacks — the beating heart of Nassau's street food scene.</p><span class="card-tag">↗ Food &amp; Culture</span></div></div>
+      <div class="attraction-card"><div class="card-img" style="background:#EAF0FB;">🏰</div><div class="card-body"><h3 class="card-title">Fort Charlotte</h3><p class="card-desc">Nassau's largest colonial fort, commanding panoramic views of the harbor and the surrounding sea.</p><span class="card-tag">↗ History</span></div></div>
+      <div class="attraction-card"><div class="card-img" style="background:#F3EAF8;">🌅</div><div class="card-body"><h3 class="card-title">Harbour Island</h3><p class="card-desc">Pink Sand Beach — three miles of blush-hued shore considered among the most beautiful on earth.</p><span class="card-tag">↗ Beach</span></div></div>
+    </div>
+  </div>
+
+  <!-- CULTURE -->
+  <div id="tab-culture" class="tab-content" role="tabpanel">
+    <div class="page-header">
+      <p class="page-tag">Heritage &amp; Spirit</p>
+      <h2 class="page-title">The Soul of the <em>Bahamas</em></h2>
+      <p class="page-subtitle">A living mosaic of African, British, and Caribbean traditions woven through music, food, and festivity.</p>
+    </div>
+    <div class="culture-layout">
+      <div class="culture-intro">
+        <p style="font-size:0.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">Bahamian culture is as warm and vivid as the islands themselves. Shaped by centuries of African heritage and Caribbean rhythm, the archipelago pulses with music, colour, and community.</p>
+        <p style="font-size:0.95rem;color:var(--muted);line-height:1.8;margin-bottom:1.25rem;">The Junkanoo carnival — held on Boxing Day and New Year's Day — is the heartbeat of the nation: a thunderous procession of handmade costumes, goatskin drums, and brass horns flooding the streets of Nassau at dawn.</p>
+        <div class="culture-quote"><p>"In the Bahamas, every stranger becomes a friend before the sun sets."</p></div>
+      </div>
+      <div class="culture-list">
+        <div class="culture-item"><div class="culture-icon">🥁</div><div><p class="culture-item-title">Junkanoo</p><p class="culture-item-body">The nation's largest festival — an explosion of drums, costume, and community pride held every December and January.</p></div></div>
+        <div class="culture-item"><div class="culture-icon">🎵</div><div><p class="culture-item-title">Rake &amp; Scrape</p><p class="culture-item-body">The traditional folk music of the Bahamas, built on saw, accordion, and goatskin drum — the sound of the Out Islands.</p></div></div>
+        <div class="culture-item"><div class="culture-icon">🍲</div><div><p class="culture-item-title">Bahamian Cuisine</p><p class="culture-item-body">Conch salad, cracked conch, peas 'n' rice, and johnnycake — bold, simple dishes rooted in maritime tradition.</p></div></div>
+        <div class="culture-item"><div class="culture-icon">⛵</div><div><p class="culture-item-title">Sloop Sailing</p><p class="culture-item-body">Wooden sloop racing is a national sport — hand-built boats competing in regattas across the Family Islands each summer.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <div id="tab-gallery" class="tab-content" role="tabpanel">
+    <div class="page-header">
+      <p class="page-tag">Visual Journey</p>
+      <h2 class="page-title">The Bahamas in <em>Frame</em></h2>
+      <p class="page-subtitle">A glimpse of the landscapes, colours, and moments that define island life.</p>
+    </div>
+    <div class="gallery-grid">
+
+      <!-- shark.png: Atlantis pyramid — wide -->
+      <div class="gallery-cell wide" style="height:280px;">
+        <img src="shark.png" alt="Atlantis Resort pyramid and shark lagoon, Nassau" />
+        <div class="gallery-overlay"><span class="gallery-caption">Atlantis Resort, Nassau</span></div>
+      </div>
+
+      <!-- beach2.png: Aerial island view — tall -->
+      <div class="gallery-cell tall">
+        <img src="beach2.png" alt="Aerial view of a pristine Bahamian island with turquoise water" />
+        <div class="gallery-overlay"><span class="gallery-caption">Exuma Cays from Above</span></div>
+      </div>
+
+      <!-- beach1.png: Nassau beach with palapa umbrellas -->
+      <div class="gallery-cell" style="height:280px;">
+        <img src="beach1.png" alt="Nassau beach with palapa umbrellas and pier" />
+        <div class="gallery-overlay"><span class="gallery-caption">Nassau Beach &amp; Pier</span></div>
+      </div>
+
+      <!-- Placeholder cells for future photos -->
+      <div class="gallery-cell" style="height:280px;background:linear-gradient(135deg,#FFE066,#C9A96A);">
+        <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;">☀️</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Golden Hour</span></div>
+      </div>
+      <div class="gallery-cell" style="height:280px;background:linear-gradient(135deg,#FFB6C1,#A0516A);">
+        <div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:3rem;">🌺</div>
+        <div class="gallery-overlay"><span class="gallery-caption">Tropical Flora</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function showTab(name, btn) {
+      document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.nav-tabs button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
